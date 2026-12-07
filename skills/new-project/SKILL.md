@@ -49,7 +49,22 @@ Then branch for the setup, e.g. `project-setup`.
 
 ### 3. The app, if there's none yet
 
-Scaffold it with the chosen stack, so `npm run build` works and writes to an output folder, e.g. `dist/`. Add the formatter, type checker and tests the stack uses. Keep it minimal: one page that builds.
+Scaffold it with the chosen stack, so `npm run build` works and writes to an output folder, e.g. `dist/`. Add the type checker and tests the stack uses. Keep it minimal: one page that builds.
+
+### 3b. Coding practices
+
+These apply to every project, new or existing, that's missing them (see Code style in `WORKFLOW.md`). Copy them from `templates/code/`:
+
+1. **Prettier:**
+   - Copy `.prettierrc.json` and `.prettierignore` to the repository's root, and add the build's output folder to `.prettierignore` if it isn't `dist/`.
+   - Add the package: `npm install -D prettier`.
+   - Add the scripts to `package.json`: `"format": "prettier --write ."` and `"format:check": "prettier --check ."`.
+   - Run `npm run format` once, in a commit of its own, so later diffs show only real changes.
+2. **The regex helpers**, for a TypeScript project:
+   - Copy `src/regex.ts`, and `tests/regex-examples.test.ts`.
+   - The test uses Vitest, and looks for patterns in `src/` and `scripts/`; adjust those folders to the project's.
+   - Run the tests. The test checks it finds at least one pattern with examples, so it fails until the project has one.
+   - **If the project has no patterns yet,** add the files with the first one. Note in the pull request that the helpers come with it.
 
 ### 4. The shared workflow
 
@@ -92,7 +107,7 @@ Make sure it has a `main` branch. If it's empty, give it a README, with the agen
 Use `open-pr`.
 
 - **The Preview line:** give the URL the branch will have. Note that it works once the user has connected Cloudflare (next).
-- **Under Verification:** the build, the dry run, and the formatter, type checker and tests.
+- **Under Verification:** the build, the dry run, `npm run format:check`, the type checker and tests.
 
 ## In Cloudflare: the user
 
@@ -122,6 +137,7 @@ The project is set up when:
 
 - [ ] `CLAUDE.md` imports the shared workflow, and its Project settings are filled in.
 - [ ] `wrangler.jsonc`, `docs/hosting.md` and `.node-version` are in place, and the dry run passes.
+- [ ] Prettier is set up with the shared settings, and the code is formatted. In TypeScript, the regex helpers are in place, or will come with the first pattern.
 - [ ] The screenshots repository has a `main` branch, and isn't connected to Cloudflare.
 - [ ] Branches get preview builds, and the default branch deploys to production.
 

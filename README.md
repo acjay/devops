@@ -13,7 +13,7 @@ The workflow shared across my projects, for the agents that work in them: how pu
   - [`verify-visual`](skills/verify-visual/SKILL.md): a pixel diff of two builds at phone and desktop widths, in light and dark, with the differences highlighted.
   - [`record-frames`](skills/record-frames/SKILL.md): records an interaction frame by frame, to catch glitches that last a frame or two.
   - [`screenshot-sheet`](skills/screenshot-sheet/SKILL.md): composes screenshots into one image.
-  - [`new-project`](skills/new-project/SKILL.md): the playbook for starting a project. It covers the repositories, the shared workflow, hosting on Cloudflare Workers with a preview build for every branch, and the project's settings. Its templates (`wrangler.jsonc`, `docs/hosting.md`) are next to it.
+  - [`new-project`](skills/new-project/SKILL.md): the playbook for starting a project. It covers the repositories, the shared workflow, hosting on Cloudflare Workers with a preview build for every branch, and the project's settings. Its templates are next to it: hosting (`wrangler.jsonc`, `docs/hosting.md`), and code (the Prettier settings, and the regex helpers with their test).
   - [`devops-sync`](skills/devops-sync/SKILL.md): updates a project from this repository.
 - **[`sync.sh`](sync.sh):** copies all of it into a project.
 

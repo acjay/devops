@@ -60,10 +60,30 @@ Run the project's formatter, type checker and tests before every commit.
 
 ## Code style
 
-Format with the project's formatter. Favor readable code:
+### Formatting
+
+- **Format with Prettier** (`npm run format`, which runs `prettier --write .`), and check it with `npm run format:check` before every commit.
+- **The shared settings** are single quotes and lines up to 120 characters wide (`.prettierrc.json`).
+- **Leave generated files and lockfiles out** with `.prettierignore`, e.g. `dist/` and `package-lock.json`.
+- **A project in a language Prettier doesn't cover** uses that language's standard formatter, named in its Project settings.
+
+### Readable code
 
 - blank lines between steps
 - descriptive names
 - brief comments on intent: why, not what
+
+### Regular expressions
+
+- **Name capture groups,** e.g. `(?<letter>[A-G])`, and read them by name, never by position.
+- **Use `(?:…)` for groups that only group.**
+- **To replace by named group,** use `replaceMatches` from `src/regex.ts`: it gives a `.replace` callback the groups by name.
+- **Give a pattern that does real work examples,** with `withExamples` (also in `src/regex.ts`), right where it's defined: what it matches, with what each group captures, and what it rejects.
+  - `tests/regex-examples.test.ts` finds every pattern with examples and checks them all, so the examples can't drift from the pattern.
+  - Tiny, obvious patterns (`/\s+/`, `/-/g`) don't need examples.
+- **A project without these helpers** adds them from the `new-project` skill's templates (`templates/code/`).
+- **In another language,** follow the same rules in its own way: named groups, and examples checked by a test.
+
+### Changing code
 
 When splitting up or simplifying code, keep its behavior identical unless the pull request says otherwise, and verify it (see above).
