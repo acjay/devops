@@ -13,10 +13,29 @@ The workflow shared across my projects, for the agents that work in them: how pu
   - [`verify-visual`](skills/verify-visual/SKILL.md): a pixel diff of two builds at phone and desktop widths, in light and dark, with the differences highlighted.
   - [`record-frames`](skills/record-frames/SKILL.md): records an interaction frame by frame, to catch glitches that last a frame or two.
   - [`screenshot-sheet`](skills/screenshot-sheet/SKILL.md): composes screenshots into one image.
+  - [`new-project`](skills/new-project/SKILL.md): the playbook for starting a project. It covers the repositories, the shared workflow, hosting on Cloudflare Workers with a preview build for every branch, and the project's settings. Its templates (`wrangler.jsonc`, `docs/hosting.md`) are next to it.
   - [`devops-sync`](skills/devops-sync/SKILL.md): updates a project from this repository.
 - **[`sync.sh`](sync.sh):** copies all of it into a project.
 
-## Using it in a project
+## Starting a new project
+
+Follow the playbook, [`skills/new-project`](skills/new-project/SKILL.md). In short:
+
+1. **You:** create the project's repository and `<project>-screenshots` beside it, with a README so it has a `main` branch.
+2. **You:** start a Claude Code session with both, and this repository, attached. Ask: "set this project up with acjay/devops".
+3. **The agent** sets the project up and opens a pull request:
+   - the app, if there's none yet;
+   - the shared rules and skills;
+   - the project's settings;
+   - the Cloudflare configuration.
+4. **You:** connect the repository in Cloudflare's dashboard. The agent gives you the exact values. Leave the screenshots repository unconnected, so it uses no build quota.
+5. **The agent** checks that the pull request gets its preview build, and you merge it.
+
+**Hosting defaults to Cloudflare Workers.** Production deploys from the default branch, and every other branch gets a preview build at its own URL. The free plan covers it.
+
+## Adding it to an existing project
+
+Ask the agent in the project: "set this project up with acjay/devops". It follows the same playbook, skipping what the project already has. To do the shared part by hand instead:
 
 ```bash
 git clone https://github.com/acjay/devops ~/devops
@@ -26,15 +45,9 @@ git clone https://github.com/acjay/devops ~/devops
 ~/devops/sync.sh path/to/project
 ```
 
-This puts the rules in `.claude/devops/`, and the skills in `.claude/skills/`, where every session in the project finds them. It also adds an import of the rules to the project's `CLAUDE.md`. Fill in its **Project settings**:
+This puts the rules in `.claude/devops/`, and the skills in `.claude/skills/`, where every session in the project finds them. It also adds an import of the rules to the project's `CLAUDE.md`, whose **Project settings** you then fill in.
 
-- the preview URL pattern
-- the screenshots repository
-- the build, serve, format, type-check and test commands
-
-Then commit the result.
-
-Or ask the agent in the project: "set this project up with acjay/devops" (or, once it has the skills, "sync the shared workflow"). It runs the same steps and opens a pull request.
+Once a project has the skills, "sync the shared workflow" updates it.
 
 ### Why copies, not a plugin
 
@@ -44,13 +57,6 @@ Claude Code plugins can't be relied on in cloud sessions:
 - plugins enabled only in your own settings don't load there.
 
 A project's own `.claude/` folder loads everywhere, local and cloud. The cost is a sync step when this repository changes, and `devops-sync` makes that a one-line request.
-
-### Outside the repository
-
-The workflow also expects two things to be set up for each project:
-
-1. **Preview builds:** connect the project's repository to a host that builds every pushed branch at its own URL. Cloudflare Workers does this for fakestory. Put the URL pattern in the project's settings.
-2. **A screenshots repository** next to it, e.g. `<project>-screenshots`, with a `main` branch. Don't connect it to the host, so screenshots don't use build quota. In cloud sessions, attach it to the session along with the project.
 
 ## Changing the workflow
 

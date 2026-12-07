@@ -23,6 +23,12 @@ Keep the header when editing such a document. Don't add it to documents a person
 - **Keep the description current.** When a later commit changes what the pull request does, update the description to match. Replace screenshots that no longer match what the pull request does, or say plainly which ones show an earlier state.
 - **Before a follow-up, check what actually merged.** A pull request can merge before its last commits are pushed. Compare `git log origin/<default>..origin/<branch>`. If commits were left behind, cherry-pick them onto a new branch from the default branch and open a follow-up pull request that says so.
 
+## Hosting
+
+- **Projects host on Cloudflare Workers by default:** production from the default branch, and a preview build at its own URL for every other branch.
+- **The setup** is in the `new-project` skill, and each project's `docs/hosting.md`.
+- **Change the host's configuration** (`wrangler.jsonc`) in a pull request like any other change. Its preview build is the test.
+
 ## Screenshots
 
 - When you take screenshots of a change, put them in the pull request's description.
