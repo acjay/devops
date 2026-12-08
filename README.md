@@ -13,7 +13,7 @@ The workflow shared across my projects, for the agents that work in them: how pu
   - [`verify-visual`](skills/verify-visual/SKILL.md): a pixel diff of two builds at phone and desktop widths, in light and dark, with the differences highlighted.
   - [`record-frames`](skills/record-frames/SKILL.md): records an interaction frame by frame, to catch glitches that last a frame or two.
   - [`screenshot-sheet`](skills/screenshot-sheet/SKILL.md): composes screenshots into one image.
-  - [`new-project`](skills/new-project/SKILL.md): the playbook for starting a project. It covers the repositories, the shared workflow, hosting on Cloudflare Workers with a preview build for every branch, and the project's settings. Its templates are next to it: hosting (`wrangler.jsonc`, `docs/hosting.md`), and code (the Prettier settings, and the regex helpers with their test).
+  - [`new-project`](skills/new-project/SKILL.md): the playbook for starting a project. It covers the repositories, the shared workflow, hosting on Cloudflare Workers with a preview build for every branch, server code in the same Worker, and the project's settings. Its templates are next to it: hosting (`wrangler.jsonc`, or `wrangler-server.jsonc` with server code, and `docs/hosting.md`), and code (the Prettier settings, and the regex helpers with their test).
   - [`devops-sync`](skills/devops-sync/SKILL.md): updates a project from this repository.
 - **[`sync.sh`](sync.sh):** copies all of it into a project.
 
@@ -31,7 +31,7 @@ Follow the playbook, [`skills/new-project`](skills/new-project/SKILL.md). In sho
 4. **You:** connect the repository in Cloudflare's dashboard. The agent gives you the exact values. Leave the screenshots repository unconnected, so it uses no build quota.
 5. **The agent** checks that the pull request gets its preview build, and you merge it.
 
-**Hosting defaults to Cloudflare Workers.** Production deploys from the default branch, and every other branch gets a preview build at its own URL. The free plan covers it.
+**Hosting defaults to Cloudflare Workers.** Production deploys from the default branch, and every other branch gets a preview build at its own URL. The free plan covers it. A project with server code, such as calls that need an API key, runs it in the same Worker, with the keys as Cloudflare secrets.
 
 ## Adding it to an existing project
 
