@@ -133,6 +133,7 @@ Use `open-pr`.
 Give the user these steps with the values filled in. They're also in the project's `docs/hosting.md`.
 
 1. In the Cloudflare dashboard, go to **Workers & Pages** → **Create** → **Import a repository**. Connect GitHub if asked, and choose the project's repository. **Not the screenshots repository.**
+   - **If the repository isn't in the list,** Cloudflare's GitHub app can't see it: it was given access to selected repositories only, and this one wasn't among them. Add it on GitHub: **Settings** → **Applications** → **Cloudflare Workers and Pages** → **Configure** → **Repository access**, add the repository, and save. Then come back and choose it.
 2. On **Set up your application**:
    - **Project name:** `<project>`, as in `wrangler.jsonc`.
    - **Build command:** the project's, e.g. `npm run build`.
@@ -146,6 +147,8 @@ Give the user these steps with the values filled in. They're also in the project
 ## Confirm it works
 
 1. **Get a preview build of the setup pull request.** Push a commit to its branch, or ask the user to re-run its build in Cloudflare. Cloudflare's bot should comment the preview URL on the pull request.
+   - **If no build shows up at all,** with no comment and nothing on the commit's checks, Cloudflare isn't hearing about pushes. The usual cause is that its GitHub app has no access to the repository (step 1 above). Ask the user to check, and to look at the Worker's build history in Cloudflare.
+   - A branch pushed before the repository was connected may not be built until its next push.
 2. **Load the preview URL.**
    - If this session's network can't reach workers.dev, ask the user to open it and confirm.
    - Check it serves the app, and that an unknown path gets the 404 page (or, in a single-page app, the app).
