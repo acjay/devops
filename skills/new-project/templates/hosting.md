@@ -18,6 +18,7 @@ The site is a static Cloudflare Worker: no server code, just the files `{{BUILD_
 You need a Cloudflare account; the free plan is enough (see Costs below).
 
 1. In the Cloudflare dashboard, go to **Workers & Pages** → **Create** → **Import a repository**. Connect GitHub if asked, and choose this repository.
+   - **If the repository isn't in the list,** Cloudflare's GitHub app can't see it: it was given access to selected repositories only, and this one wasn't among them. Add it on GitHub: **Settings** → **Applications** → **Cloudflare Workers and Pages** → **Configure** → **Repository access**, add the repository, and save. Then come back and choose it.
 2. On **Set up your application**:
    - **Project name:** `{{PROJECT}}` (must match `name` in `wrangler.jsonc`).
    - **Build command:** `{{BUILD_COMMAND}}`
@@ -44,6 +45,7 @@ Cloudflare can attach a domain to the Worker once the domain's DNS is on Cloudfl
 - **Open a pull request:** Cloudflare builds it and comments with the preview URL.
 - **Merge to `{{DEFAULT_BRANCH}}`:** production updates.
 - **A failed build** doesn't replace what's live.
+- **No build at all** (no comment on the pull request, nothing in the Worker's build history): Cloudflare isn't hearing about pushes. Check that its GitHub app can see this repository (setup step 1). A branch pushed before the repository was connected may not be built until its next push.
 
 ## Checking locally
 
