@@ -84,6 +84,15 @@ Run the project's formatter, type checker and tests before every commit.
 - **Comment each call to an outside API:** which API it is, with a link to its docs, and what the call asks for.
 - **In TypeScript, prefer `type` to `interface`,** e.g. `type Fix = LatLon & { … }` rather than `interface Fix extends LatLon`.
 
+### Data from outside
+
+- **In TypeScript, parse data from outside the program with Zod schemas,** never by casting it or checking it by hand. That's anything the program didn't make itself: request bodies and query strings, other services' responses, files, and whatever it reads back from storage (`localStorage`, a database).
+  - Parsing gives typed data, or an error that says which field is wrong. Use `safeParse` where a bad input gets an answer, e.g. a 400 that names the field.
+  - Let the schema convert values too (`z.coerce.number()`, `.default()`, `.transform()`), so the code after it gets values it can use.
+  - Where a type is shared with code that doesn't load Zod (e.g. a browser app), declare the `type`, and hold its schema to it with `satisfies z.ZodType<…>`.
+- **For an HTTP API,** declare each route's inputs and outputs as Zod schemas (e.g. with Hono's `@hono/zod-openapi`), so the same schemas check each request and generate the API's OpenAPI spec.
+- **In another language,** use its standard equivalent, e.g. Pydantic in Python or serde in Rust.
+
 ### Regular expressions
 
 - **Name capture groups,** e.g. `(?<letter>[A-G])`, and read them by name, never by position.
