@@ -74,9 +74,15 @@ Run the project's formatter, type checker and tests before every commit.
 
 ### Readable code
 
-- blank lines between steps
-- descriptive names
-- brief comments on intent: why, not what
+- **Blank lines:**
+  - between logical chunks of code;
+  - before every comment, unless it opens a block;
+  - after every early `return`, `continue`, `break` or `throw`.
+- **Descriptive names, never single letters,** not even in a lambda, a loop or a `catch`: name a variable for what it holds, e.g. `candidate`, `error`, `fraction`.
+- **Brief comments on intent:** why, not what.
+- **Document each module's main entry points:** what they do, what they take, and how they fail.
+- **Comment each call to an outside API:** which API it is, with a link to its docs, and what the call asks for.
+- **In TypeScript, prefer `type` to `interface`,** e.g. `type Fix = LatLon & { … }` rather than `interface Fix extends LatLon`.
 
 ### Regular expressions
 
