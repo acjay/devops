@@ -95,6 +95,7 @@ Run the project's formatter, type checker and tests before every commit.
 - **In TypeScript, prefer `type` to `interface`,** e.g. `type Fix = LatLon & { … }` rather than `interface Fix extends LatLon`.
 - **In TypeScript, give every top-level function an explicit return type,** so a reader can see what it gives back without working it out from the body. A hook that returns several things returns a named, documented type.
 - **Avoid names that clash with the project's own vocabulary.** In a music project, `noteInput` reads as a musical note, not "take note of the input"; `detectTouchMode` says what it does.
+- **Name UI event callbacks `handle…`, and props that take callbacks `on…`:** `onClick={handleTap}`. A function that changes state, which handlers call, is named for what it does instead, e.g. `openPart` or `closeMenu`.
 
 ### Comments and documentation
 
