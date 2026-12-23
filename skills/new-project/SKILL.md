@@ -94,6 +94,15 @@ Fill in `CLAUDE.md`'s **Project settings**:
   - With the Cloudflare Vite plugin, a build writes the app to `<dir>/client/` and the Worker beside it. `npx vite build --outDir <dir>` and `npx vite preview --outDir <dir> --port <port>` build and serve one, Worker included.
 - **With server code,** how to test it without the services it calls, or the secrets (see Verifying changes in the shared workflow): where its outbound URLs are, so a session can point them at a local mock.
 
+Then add the automatic sync, which opens a pull request when the shared files change:
+
+1. **Copy `templates/sync-devops.yml`** to `.github/workflows/sync-devops.yml`.
+2. **Set the schedule.** Hourly is free in a public repository. In a private one, each run is billed as at least a minute, about 720 a month, so run it every six hours instead, or ask the user.
+3. **Leave `MODE: pull-request`** unless the user asks for direct commits to this project. Advise against those if the project handles user data.
+4. **Ask the user to allow its pull requests:** on GitHub, **Settings** → **Actions** → **General** → **Workflow permissions**, turn on **Allow GitHub Actions to create and approve pull requests**, and save.
+
+It starts once it's on the default branch. GitHub doesn't start other Actions workflows by itself for a pull request opened this way, so the project's own Actions checks may need starting by hand.
+
 ### 5. Hosting
 
 1. **Copy the templates** from `templates/` next to this file, filling in every `{{…}}`. It's `${CLAUDE_SKILL_DIR}/templates/` when this runs as a skill, and `skills/new-project/templates/` in acjay/devops.
@@ -160,6 +169,7 @@ Give the user these steps with the values filled in. They're also in the project
 The project is set up when:
 
 - [ ] `CLAUDE.md` imports the shared workflow, and its Project settings are filled in.
+- [ ] `.github/workflows/sync-devops.yml` is in place, and the user knows to allow Actions to create pull requests.
 - [ ] `wrangler.jsonc`, `docs/hosting.md` and `.node-version` are in place, and the dry run passes.
 - [ ] With server code: it runs under `npm run dev`, its types are generated, `.dev.vars.example` lists the secrets, and the user knows to set them in Cloudflare.
 - [ ] Prettier is set up with the shared settings, and the code is formatted. In TypeScript, the regex helpers are in place, or will come with the first pattern.
