@@ -93,6 +93,55 @@ Run the project's formatter, type checker and tests before every commit.
 - **Document each module's main entry points:** what they do, what they take, and how they fail.
 - **Comment each call to an outside API:** which API it is, with a link to its docs, and what the call asks for.
 - **In TypeScript, prefer `type` to `interface`,** e.g. `type Fix = LatLon & { … }` rather than `interface Fix extends LatLon`.
+- **In TypeScript, give every top-level function an explicit return type,** so a reader can see what it gives back without working it out from the body. A hook that returns several things returns a named, documented type.
+- **Avoid names that clash with the project's own vocabulary.** In a music project, `noteInput` reads as a musical note, not "take note of the input"; `detectTouchMode` says what it does.
+- **Name UI event callbacks `handle…`, and props that take callbacks `on…`:** `onClick={handleTap}`. A function that changes state, which handlers call, is named for what it does instead, e.g. `openPart` or `closeMenu`.
+
+### Comments and documentation
+
+Write comments for a reader who does not yet know how the code works.
+
+- **Start a doc comment by saying what the thing is,** as a noun phrase: "The story map: a table of contents drawn as a row of pills". Not a fragment that assumes context, such as "Where you are in the story".
+- **Open a module's or a large component's comment with its purpose,** in plain terms, then its main pieces. Put the significant design decisions after that, under a heading (e.g. `## Interaction design`), and the finer details in the comments on the functions that handle them.
+- **No contractions** ("it is", not "it's"; "does not", not "doesn't"), and no clipped or poetic phrasing. Full, plain sentences read more easily when someone is puzzling over code.
+- **Name the things the comment talks about** by the names the code uses, and say what a ref, flag or parameter holds, rather than leaving the reader to infer it.
+
+For example, this comment on a hook is hard to follow: it starts without saying what the hook is, uses contractions, and leans on phrases such as "scrolling the page on" and "let go, not followed":
+
+```ts
+/**
+ * The row's sideways scrolling. It rests with the part you're in showing: at
+ * its start, unless that part's past the window's edge, then lined up with
+ * the text. Once you've scrolled it, scrolling the page on a little sends it
+ * back there, closing any part you'd opened.
+ *
+ * A mouse drags it, as a finger swipes it: pressed and moved, the row
+ * follows, and the click that ends the drag is let go, not followed.
+ */
+```
+
+The same comment, written for a newcomer:
+
+```ts
+/**
+ * A hook that scrolls the story map's row of pills sideways, for when the row
+ * is wider than the window.
+ *
+ * At rest, the row is scrolled so that the reader's current part is visible:
+ * at the start of the row if it fits there, otherwise lined up with the text.
+ * If the reader scrolls the row away, then scrolls the page a little, the row
+ * scrolls back to that position and any part they opened closes.
+ *
+ * With a mouse, the row can be dragged, as a finger swipes it on a phone. The
+ * click that ends a drag is cancelled, so dragging over a link does not
+ * follow it.
+ *
+ * Takes a ref to the current part's list item, the current page's ID (to
+ * scroll back when the page changes), and a function that closes the map.
+ * Returns a ref for the scrolling element and a pointer-down handler that
+ * starts a drag.
+ */
+```
 
 ### Data from outside
 
