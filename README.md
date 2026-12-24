@@ -51,13 +51,27 @@ To keep it updated automatically, copy [`sync-devops.yml`](skills/new-project/te
 
 ### How projects stay up to date
 
-Each project pulls from this repository, hourly, and opens a pull request when the shared files change. Nothing here can write to a project:
+When the shared files change on `main`, [`trigger-syncs.yml`](.github/workflows/trigger-syncs.yml) starts the sync workflow in each project. The project then pulls the files from here, and opens a pull request. Nothing here can write to a project:
 
-- **This repository has no credentials for any project.** The sync uses the project's own built-in Actions token.
+- **This repository's token can only manage workflow runs,** such as starting or cancelling them. It can't push code, or open or merge pull requests. The sync itself uses the project's own built-in Actions token.
 - **The sync copies files and never runs them,** and changes only the shared files in `.claude/`.
 - **A project can opt in to direct commits,** with `MODE: commit` in its own workflow file. That can't be turned on from here.
 
 The shared files are still instructions and scripts that agents follow, so in a project that handles user data, review each sync pull request before merging it.
+
+#### Letting this repository start the syncs
+
+1. **Create a fine-grained token** on GitHub: your **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token**.
+   - **Repository access:** **Only select repositories**, and choose the projects.
+   - **Permissions:** under **Repositories**, add **Actions** with **Read and write**. GitHub adds read-only **Metadata** itself. Add nothing else.
+2. **Save two secrets** in this repository: **Settings** → **Secrets and variables** → **Actions** → **New repository secret**.
+   - `SYNC_TOKEN`: the token.
+   - `SYNC_PROJECTS`: the projects, one `<owner>/<name>` on each line. It's a secret because this repository's logs are public, and a project may not be.
+3. **Test it:** run **Trigger syncs** from the **Actions** tab.
+
+To add a project later, add it to both. When the token expires, **Trigger syncs** fails: renew the token, and save it again.
+
+The token can start any workflow in those projects that allows manual runs, so leave out a project where that would be a risk. Its sync can still be run by hand.
 
 ### Why copies, not a plugin
 
@@ -73,4 +87,4 @@ A project's own `.claude/` folder loads everywhere, local and cloud. The cost is
 Edit it here, not in a project's copy:
 
 1. Open a pull request here.
-2. Once it merges, each project with the sync workflow opens a pull request within the hour. To get it sooner, run **Sync devops** from the project's **Actions** tab.
+2. Once it merges, each project in `SYNC_PROJECTS` opens a pull request within minutes. To sync a project at another time, run **Sync devops** from its **Actions** tab.
