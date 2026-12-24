@@ -1,0 +1,12 @@
+{
+  "name": "devops",
+  "private": true,
+  "description": "The shared workflow and skills. Only Prettier is installed, to format them.",
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.10.1"
+  }
+}
