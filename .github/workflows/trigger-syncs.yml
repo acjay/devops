@@ -1,0 +1,81 @@
+# Starts the "Sync devops" workflow in each project when the shared files change here, so that each
+# one opens a pull request with the change.
+#
+# It needs two Actions settings (the README says how to create them):
+# - SYNC_TOKEN, a secret: a fine-grained token with only the "Actions: read and write" permission, on the
+#   projects to sync.
+# - SYNC_PROJECTS, a variable: the projects, one <owner>/<name> on each line.
+#
+# ## Security
+#
+# This repository must not be able to change a project's code, so never give SYNC_TOKEN write access
+# to Contents, Pull requests or Workflows. It only starts a workflow. The project's own copy of that
+# workflow, with the project's own token, does the rest.
+#
+# This repository and its logs are public, so the names of the projects are too.
+name: Trigger syncs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - WORKFLOW.md
+      - 'skills/**'
+  workflow_dispatch:
+
+# The built-in token is not used.
+permissions: {}
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Start each project's sync
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN }}
+          PROJECTS: ${{ vars.SYNC_PROJECTS }}
+        run: |
+          set -euo pipefail
+
+          if [[ -z "$GH_TOKEN" || -z "$PROJECTS" ]]; then
+            echo "::error::Set the SYNC_TOKEN secret and the SYNC_PROJECTS variable. The README says how."
+            exit 1
+          fi
+
+          total=0
+          failures=0
+          while read -r project || [[ -n "$project" ]]; do
+            project="${project%$'\r'}"
+            [[ -z "$project" ]] && continue
+
+            total=$((total + 1))
+            if [[ ! "$project" =~ ^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$ ]]; then
+              echo "::error::$project: not in the form <owner>/<name>."
+              failures=$((failures + 1))
+              continue
+            fi
+
+            # https://docs.github.com/en/rest/repos/repos#get-a-repository
+            if ! branch="$(gh api "repos/$project" --jq .default_branch)"; then
+              echo "::error::$project: could not be read. Check its name, and that SYNC_TOKEN covers it and has not expired."
+              failures=$((failures + 1))
+              continue
+            fi
+
+            # "automatic" tells the project that no person asked for this run, so it does not propose
+            # changes again that were already declined there.
+            # https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event
+            if ! gh api -X POST "repos/$project/actions/workflows/sync-devops.yml/dispatches" \
+              -f ref="$branch" -f 'inputs[automatic]=true' > /dev/null; then
+              echo "::error::$project: could not start its sync. Check that SYNC_TOKEN covers it, and that its default branch has the current sync-devops.yml."
+              failures=$((failures + 1))
+              continue
+            fi
+
+            echo "$project: started."
+          done <<< "$PROJECTS"
+
+          echo "Started $((total - failures)) of $total."
+          [[ "$failures" == 0 ]]
