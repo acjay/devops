@@ -13,7 +13,7 @@ The workflow shared across my projects, for the agents that work in them: how pu
   - [`verify-visual`](skills/verify-visual/SKILL.md): a pixel diff of two builds at phone and desktop widths, in light and dark, with the differences highlighted.
   - [`record-frames`](skills/record-frames/SKILL.md): records an interaction frame by frame, to catch glitches that last a frame or two.
   - [`screenshot-sheet`](skills/screenshot-sheet/SKILL.md): composes screenshots into one image.
-  - [`new-project`](skills/new-project/SKILL.md): the playbook for starting a project. It covers the repositories, the shared workflow, hosting on Cloudflare Workers with a preview build for every branch, server code in the same Worker, and the project's settings. Its templates are next to it: hosting (`wrangler.jsonc`, or `wrangler-server.jsonc` with server code, and `docs/hosting.md`), and code (the Prettier settings, and the regex helpers with their test).
+  - [`new-project`](skills/new-project/SKILL.md): the playbook for starting a project. It covers the repositories, the shared workflow, hosting on Cloudflare Workers with a preview build for every branch, server code in the same Worker, and the project's settings. Its templates are next to it: hosting (`wrangler.jsonc`, or `wrangler-server.jsonc` with server code, and `docs/hosting.md`), the automatic sync (`sync-devops.yml`), and code (the Prettier settings, and the regex helpers with their test).
   - [`devops-sync`](skills/devops-sync/SKILL.md): updates a project from this repository.
 - **[`sync.sh`](sync.sh):** copies all of it into a project.
 
@@ -47,7 +47,17 @@ git clone https://github.com/acjay/devops ~/devops
 
 This puts the rules in `.claude/devops/`, and the skills in `.claude/skills/`, where every session in the project finds them. It also adds an import of the rules to the project's `CLAUDE.md`, whose **Project settings** you then fill in.
 
-Once a project has the skills, "sync the shared workflow" updates it.
+To keep it updated automatically, copy [`sync-devops.yml`](skills/new-project/templates/sync-devops.yml) to the project's `.github/workflows/`, and turn on **Allow GitHub Actions to create and approve pull requests** in its **Settings** → **Actions** → **General**. Without it, "sync the shared workflow" updates the project on request.
+
+### How projects stay up to date
+
+Each project pulls from this repository, hourly, and opens a pull request when the shared files change. Nothing here can write to a project:
+
+- **This repository has no credentials for any project.** The sync uses the project's own built-in Actions token.
+- **The sync copies files and never runs them,** and changes only the shared files in `.claude/`.
+- **A project can opt in to direct commits,** with `MODE: commit` in its own workflow file. That can't be turned on from here.
+
+The shared files are still instructions and scripts that agents follow, so in a project that handles user data, review each sync pull request before merging it.
 
 ### Why copies, not a plugin
 
@@ -56,11 +66,11 @@ Claude Code plugins can't be relied on in cloud sessions:
 - cloud sessions don't add plugin marketplaces that a repository lists in its settings;
 - plugins enabled only in your own settings don't load there.
 
-A project's own `.claude/` folder loads everywhere, local and cloud. The cost is a sync step when this repository changes, and `devops-sync` makes that a one-line request.
+A project's own `.claude/` folder loads everywhere, local and cloud. The cost is a sync step when this repository changes, which each project's sync workflow does by itself.
 
 ## Changing the workflow
 
 Edit it here, not in a project's copy:
 
 1. Open a pull request here.
-2. Once it merges, sync each project.
+2. Once it merges, each project with the sync workflow opens a pull request within the hour. To get it sooner, run **Sync devops** from the project's **Actions** tab.

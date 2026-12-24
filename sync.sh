@@ -25,7 +25,7 @@ mkdir -p "$shared" "$skills"
 cp "$devops/WORKFLOW.md" "$shared/WORKFLOW.md"
 version="$(git -C "$devops" rev-parse --short HEAD 2>/dev/null || echo unknown)"
 cat > "$shared/SOURCE" <<EOF
-Copied from https://github.com/acjay/devops at $version by sync.sh.
+Copied from https://github.com/acjay/devops at $version.
 Change these files there, not here, then sync again (the devops-sync skill does this).
 EOF
 
