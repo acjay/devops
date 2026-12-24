@@ -101,7 +101,7 @@ Then add the automatic sync, which opens a pull request when the shared files ch
 2. **Check for required checks.** GitHub doesn't start a project's Actions checks by itself for a pull request opened this way. If merging requires a check or status that comes from Actions, add a step that sets the status on the `devops-sync` branch, marked as the project's own, or tell the user they'll need to approve its runs.
 3. **Leave `MODE: pull-request`** unless the user asks for direct commits to this project. Advise against those if the project handles user data.
 4. **Ask the user to allow its pull requests:** on GitHub, **Settings** → **Actions** → **General** → **Workflow permissions**, turn on **Allow GitHub Actions to create and approve pull requests**, and save.
-5. **Ask the user to have devops start it:** add the project to the `SYNC_TOKEN` token and the `SYNC_PROJECTS` secret, as devops's README describes. Without this, the sync only runs by hand, from the project's **Actions** tab.
+5. **Ask the user to have devops start it:** add the project to the `SYNC_TOKEN` token and the `SYNC_PROJECTS` variable, as devops's README describes. Without this, the sync only runs by hand, from the project's **Actions** tab.
 
 It can run once it's on the default branch.
 

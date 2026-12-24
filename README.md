@@ -64,9 +64,9 @@ The shared files are still instructions and scripts that agents follow, so in a 
 1. **Create a fine-grained token** on GitHub: your **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token**.
    - **Repository access:** **Only select repositories**, and choose the projects.
    - **Permissions:** under **Repositories**, add **Actions** with **Read and write**. GitHub adds read-only **Metadata** itself. Add nothing else.
-2. **Save two secrets** in this repository: **Settings** → **Secrets and variables** → **Actions** → **New repository secret**.
-   - `SYNC_TOKEN`: the token.
-   - `SYNC_PROJECTS`: the projects, one `<owner>/<name>` on each line. It's a secret because this repository's logs are public, and a project may not be.
+2. **Save two settings** in this repository, under **Settings** → **Secrets and variables** → **Actions**.
+   - `SYNC_TOKEN`, on the **Secrets** tab: the token.
+   - `SYNC_PROJECTS`, on the **Variables** tab: the projects, one `<owner>/<name>` on each line. Their names appear in this repository's logs, which are public.
 3. **Test it:** run **Trigger syncs** from the **Actions** tab.
 
 To add a project later, add it to both. When the token expires, **Trigger syncs** fails: renew the token, and save it again.
