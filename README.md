@@ -25,11 +25,13 @@ Follow the playbook, [`skills/new-project`](skills/new-project/SKILL.md). In sho
 2. **You:** start a Claude Code session with both, and this repository, attached. Ask: "set this project up with acjay/devops".
 3. **The agent** sets the project up and opens a pull request:
    - the app, if there's none yet;
-   - the shared rules and skills;
+   - the shared rules and skills, and the workflow that keeps them up to date;
    - the project's settings;
    - the Cloudflare configuration.
-4. **You:** connect the repository in Cloudflare's dashboard. The agent gives you the exact values. Leave the screenshots repository unconnected, so it uses no build quota.
-5. **The agent** checks that the pull request gets its preview build, and you merge it.
+4. **You:** on GitHub, allow Actions to create pull requests in the project, so that it can sync. The agent gives you the steps.
+5. **You:** connect the repository in Cloudflare's dashboard. The agent gives you the exact values. Leave the screenshots repository unconnected, so it uses no build quota.
+6. **The agent** checks that the pull request gets its preview build, and you merge it.
+7. **You:** add the project to this repository's `SYNC_TOKEN` token and `SYNC_PROJECTS` variable, so that changes here reach it. The agent checks that the sync runs.
 
 **Hosting defaults to Cloudflare Workers.** Production deploys from the default branch, and every other branch gets a preview build at its own URL. The free plan covers it. A project with server code, such as calls that need an API key, runs it in the same Worker, with the keys as Cloudflare secrets.
 
@@ -67,7 +69,7 @@ The shared files are still instructions and scripts that agents follow, so in a 
 2. **Save two settings** in this repository, under **Settings** → **Secrets and variables** → **Actions**.
    - `SYNC_TOKEN`, on the **Secrets** tab: the token.
    - `SYNC_PROJECTS`, on the **Variables** tab: the projects, one `<owner>/<name>` on each line. Their names appear in this repository's logs, which are public.
-3. **Test it:** run **Trigger syncs** from the **Actions** tab.
+3. **Test it:** run **Trigger syncs** from the **Actions** tab. It only reports that each sync started, so look for the results in each project's **Actions** tab.
 
 To add a project later, add it to both. When the token expires, **Trigger syncs** fails: renew the token, and save it again.
 
