@@ -13,14 +13,14 @@ The workflow shared across my projects, for the agents that work in them: how pu
   - [`verify-visual`](skills/verify-visual/SKILL.md): a pixel diff of two builds at phone and desktop widths, in light and dark, with the differences highlighted.
   - [`record-frames`](skills/record-frames/SKILL.md): records an interaction frame by frame, to catch glitches that last a frame or two.
   - [`screenshot-sheet`](skills/screenshot-sheet/SKILL.md): composes screenshots into one image.
-  - [`new-project`](skills/new-project/SKILL.md): the playbook for starting a project. It covers the repositories, the shared workflow, hosting on Cloudflare Workers with a preview build for every branch, server code in the same Worker, and the project's settings. Its templates are next to it: hosting (`wrangler.jsonc`, or `wrangler-server.jsonc` with server code, and `docs/hosting.md`), the automatic sync (`sync-devops.yml`), and code (the Prettier settings, and the regex helpers with their test).
   - [`release-prep`](skills/release-prep/SKILL.md): gets a site ready for its public launch. It covers a release checklist of content, accessibility, performance, security, hosting and search-engine checks, with scripts for links, axe-core and the keyboard. It also sets up a daily health check of production, and private notes of accounts, secrets and costs. Its templates are the checklist and the health check's script and workflow.
   - [`devops-sync`](skills/devops-sync/SKILL.md): updates a project from this repository.
-- **[`sync.sh`](sync.sh):** copies all of it into a project.
+- **[`new-project/`](new-project/SKILL.md):** the playbook for starting a project. It stays here, rather than being copied into each project. It covers the repositories, the shared workflow, hosting on Cloudflare Workers with a preview build for every branch, server code in the same Worker, and the project's settings. Its templates are next to it: hosting (`wrangler.jsonc`, or `wrangler-server.jsonc` with server code, and `docs/hosting.md`), the automatic sync (`sync-devops.yml`), and code (the Prettier settings, and the regex helpers with their test).
+- **[`sync.sh`](sync.sh):** copies the rules and skills into a project.
 
 ## Starting a new project
 
-Follow the playbook, [`skills/new-project`](skills/new-project/SKILL.md). In short:
+Follow the playbook, [`new-project`](new-project/SKILL.md). In short:
 
 1. **You:** create the project's repository and `<project>-screenshots` beside it, with a README so it has a `main` branch.
 2. **You:** start a Claude Code session with both, and this repository, attached. Ask: "set this project up with acjay/devops".
@@ -50,7 +50,7 @@ git clone https://github.com/acjay/devops ~/devops
 
 This puts the rules in `.claude/devops/`, and the skills in `.claude/skills/`, where every session in the project finds them. It also adds an import of the rules to the project's `CLAUDE.md`, whose **Project settings** you then fill in.
 
-To keep it updated automatically, copy [`sync-devops.yml`](skills/new-project/templates/sync-devops.yml) to the project's `.github/workflows/`, and turn on **Allow GitHub Actions to create and approve pull requests** in its **Settings** → **Actions** → **General**. Without it, "sync the shared workflow" updates the project on request.
+To keep it updated automatically, copy [`sync-devops.yml`](new-project/templates/sync-devops.yml) to the project's `.github/workflows/`, and turn on **Allow GitHub Actions to create and approve pull requests** in its **Settings** → **Actions** → **General**. Without it, "sync the shared workflow" updates the project on request.
 
 ### How projects stay up to date
 

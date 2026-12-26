@@ -3,4 +3,4 @@ package-lock.json
 # A template whose <!-- static --> and <!-- server --> markers new-project deletes by hand. Prettier
 # puts blank lines around markers inside lists, which would split the lists once the markers go.
 # The project formats the result.
-skills/new-project/templates/hosting.md
+new-project/templates/hosting.md
