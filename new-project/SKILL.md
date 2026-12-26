@@ -105,7 +105,7 @@ It can run once it's on the default branch, and needs settings that only the use
 
 ### 5. Hosting
 
-1. **Copy the templates** from `templates/` next to this file, filling in every `{{…}}`. It's `${CLAUDE_SKILL_DIR}/templates/` when this runs as a skill, and `skills/new-project/templates/` in acjay/devops.
+1. **Copy the templates** from `templates/` next to this file, filling in every `{{…}}`. That's `new-project/templates/` in acjay/devops.
    - Copy `wrangler.jsonc` to the repository's root. **With server code,** copy `wrangler-server.jsonc` instead, as `wrangler.jsonc`, and put the settings that aren't secret in its `vars`.
    - Copy `hosting.md` to `docs/hosting.md`. It has parts marked `<!-- static -->` and `<!-- server -->`: keep the kind that fits, delete the other, and delete the markers.
    - Fill in these placeholders:

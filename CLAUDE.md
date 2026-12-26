@@ -8,7 +8,7 @@ This repository holds the workflow that other projects copy in with `sync.sh` (s
 
 ## Setting up a project
 
-When asked to set a project up with acjay/devops, or to start a new project, follow [`skills/new-project/SKILL.md`](skills/new-project/SKILL.md). Its templates are in `skills/new-project/templates/`.
+When asked to set a project up with acjay/devops, or to start a new project, follow [`new-project/SKILL.md`](new-project/SKILL.md). Its templates are in `new-project/templates/`. It is outside `skills/` because everything in `skills/` is copied into every project, and a project that is already set up does not need it.
 
 ## Working on it
 
